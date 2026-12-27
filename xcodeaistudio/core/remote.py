@@ -459,10 +459,12 @@ jobs:
 """
 
 
-def write_workflow(dest: Path) -> Path:
+def write_workflow(dest: Path, default_target: str = "App") -> Path:
+    """生成 GHA 工作流；default_target 用工程真实 target 名，省得手动填错。"""
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(GHA_WORKFLOW, encoding="utf-8")
+    text = GHA_WORKFLOW.replace("        default: App\n", f"        default: {default_target}\n")
+    dest.write_text(text, encoding="utf-8")
     return dest
 
 

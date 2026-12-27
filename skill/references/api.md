@@ -129,7 +129,7 @@ AppIcon（缺图仅警告） → Assets.xcassets → Swift 静态检查 → Bund
 | `node_test(kind=mac\|gha)` | mac：`sw_vers` + `xcodebuild -version` + SDK 列表；gha：仓库与 workflow 是否存在 |
 | `node_configure(mac_host, mac_user, mac_port, identity, workdir, gha_repo, gha_token, gha_workflow, gha_ref)` | 写 ~/.xcode-ai-studio/config.json（0600） |
 | `gha_build(push)` | 推源码到 `xas-build` 分支 → 触发 workflow → 轮询 → 下载 ipa artifact |
-| `write_gha_workflow(dest)` | 生成 `.github/workflows/xas-ios-build.yml` |
+| `write_gha_workflow(dest)` | 生成 GHA 工作流；`dest` 相对路径按**工程根**解析，默认 `.github/workflows/xas-ios-build.yml`，`target` 默认值填工程真实 target |
 
 ## 三、批量与跨文件
 

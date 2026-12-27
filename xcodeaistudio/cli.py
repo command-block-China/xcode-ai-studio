@@ -200,7 +200,20 @@ def main(argv=None) -> int:
         return _print(r, as_json)
 
     ide = _ide_for(args)
-    if args.cmd not in {"create", "node", "vault"} and ide.p is None:
+    # 这些 ide.* 方法本身不需要已打开的工程（建工程/开工程/节点与保险库配置/自检）
+    projectless = {
+        "create_project", "open_project", "project_info", "node_status", "node_test",
+        "node_configure", "vault_status", "vault_list", "add_signing_material", "help",
+    }
+    api_op = ""
+    if args.cmd == "api":
+        try:
+            payload_probe = json.loads(args.payload)
+            api_op = (payload_probe.get("op") or payload_probe.get("method", "")).replace("ide.", "")
+        except Exception:
+            api_op = ""
+    if (args.cmd not in {"create", "node", "vault"} and ide.p is None
+            and api_op not in projectless):
         print(json.dumps({"ok": False, "error": {"code": "NO_PROJECT",
                                                  "message": "未找到项目，请用 --project 指定或进入项目目录"}},
                          ensure_ascii=False, indent=2))

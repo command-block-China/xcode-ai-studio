@@ -828,9 +828,14 @@ class IDE:
     def write_gha_workflow(self, dest: Optional[str] = None) -> Result:
         r = Result("ide.write_gha_workflow")
         p = self._require()
-        target = Path(dest) if dest else (p.root / ".github" / "workflows" / "xas-ios-build.yml")
-        write_workflow(target)
-        r.data = {"path": str(target)}
+        if dest:
+            target = Path(dest)
+            if not target.is_absolute():          # 相对路径按工程根解析，而不是进程 cwd
+                target = p.root / target
+        else:
+            target = p.root / ".github" / "workflows" / "xas-ios-build.yml"
+        write_workflow(target, default_target=p.target)
+        r.data = {"path": str(target), "default_target": p.target}
         self._log("ide.write_gha_workflow", {}, r)
         return r
 

@@ -267,5 +267,34 @@ class TestGuiWorkerQueue(unittest.TestCase):
         win.deleteLater()
 
 
+
+class TestReportedNits(unittest.TestCase):
+    """两个已记录瑕疵的回归：CLI api 建工程免 --project；GHA 工作流相对路径落工程根。"""
+
+    def test_cli_api_create_project_without_project_flag(self):
+        import subprocess
+        dest = Path(tempfile.mkdtemp(prefix="xas-cli-")) / "CliApp"
+        payload = json.dumps({"op": "ide.create_project",
+                              "params": {"name": "Cli App", "dest": str(dest),
+                                         "bundle_id": "com.xas.cliapp"}}, ensure_ascii=False)
+        out = subprocess.run([str(ROOT / "xas"), "api", payload], capture_output=True, text=True, cwd="/tmp")
+        self.assertEqual(out.returncode, 0, out.stderr or out.stdout)
+        data = json.loads(out.stdout)
+        self.assertTrue(data["ok"], data)
+        self.assertTrue((dest / "Cli_App.xcodeproj" / "project.pbxproj").exists())
+
+    def test_gha_workflow_relative_dest_uses_project_root(self):
+        ide = IDE(actor="test")
+        tmp = Path(tempfile.mkdtemp(prefix="xas-gha-"))
+        ide.create_project("Gha App", str(tmp / "GhaApp"), bundle_id="com.xas.ghaapp")
+        r = ide.write_gha_workflow("ci/build.yml")
+        self.assertTrue(r.ok, r.to_dict())
+        path = Path(r.data["path"])
+        self.assertTrue(path.is_absolute())
+        self.assertEqual(path.parent, ide.p.root / "ci")
+        self.assertTrue(path.exists())
+        self.assertIn(f"default: {ide.p.target}", path.read_text())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
