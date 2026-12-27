@@ -1,9 +1,31 @@
 # Xcode AI Studio
 
 > 一款 **跑在 Ubuntu 22.04.5 LTS 上、专供 AI 自己使用** 的 iOS/iPadOS 开发环境。
+> 仓库：https://github.com/command-block-China/xcode-ai-studio
 > 界面参考 Xcode 深色布局，核心是一套结构化 `ide.*` API：AI 用它建工程、写 Swift、管资源、检错修复、构建、签名、导出 IPA。
 
 ![主界面](docs/screenshots/01-main.png)
+
+## 安装
+
+```bash
+git clone https://github.com/command-block-China/xcode-ai-studio.git
+cd xcode-ai-studio && ./install.sh     # 依赖自检 + 保险库初始化
+./run.sh                               # 桌面 IDE（无显示环境自动 offscreen）
+./xas doctor --human                   # CLI 自检
+```
+
+### 作为 Skill 安装（给 AI 用）
+
+仓库里的 `skill/` 就是一份标准 Skill（含 `SKILL.md`、`agents/doubao.yaml`、`references/`、可直接跑的 `scripts/xas`）：
+
+```bash
+cp -r skill ~/.doubao/agent_mode/workspace/.user_skills/xcode-ai-studio
+# 或已装过独立版（自带引擎，无需仓库）：
+# cp -r /path/to/xcode-ai-studio-skill ~/.user_skills/xcode-ai-studio
+```
+
+装好后 AI 可直接读写工程、跑检查、构建、导出，用法见 `skill/SKILL.md`。
 
 ## 实测状态（2026-12-27）
 
