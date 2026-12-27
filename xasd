@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Xcode AI Studio RPC 服务（JSON Lines）：给 AI 长期会话直接调 ide.*
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m xcodeaistudio.server "$@"

@@ -1,0 +1,4 @@
+# Xcode AI Studio 运行依赖（全部兼容 Ubuntu 22.04.5 LTS / Python 3.10+）
+PySide6-Essentials>=6.6      # 桌面 IDE 框架（Qt6，pip wheel 自带 Qt 运行库）
+cryptography>=41.0           # 签名材料 AES-256-GCM 加密
+Pillow>=10.0                 # AppIcon 全尺寸重采样

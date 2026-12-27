@@ -1,0 +1,8 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	worktree = /home/user/Doubao/chats/38462318377935106/xcode-ai-studio/examples/AIStudioTest
+[user]
+	name = Xcode AI Studio
+	email = ide@xas.local

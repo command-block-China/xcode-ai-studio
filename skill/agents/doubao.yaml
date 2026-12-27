@@ -1,0 +1,7 @@
+interface:
+  display_name: "iOS 应用工坊"
+  short_description: "在 Ubuntu 上生成 Xcode 工程、写 Swift、校验并导出 IPA"
+  default_prompt: "使用 $xcode-ai-studio 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true

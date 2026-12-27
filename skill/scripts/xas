@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# 仓库内使用：PYTHONPATH 指向仓库根，无需拷贝引擎
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m xcodeaistudio.cli "$@"

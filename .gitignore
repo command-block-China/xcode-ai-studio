@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.DS_Store
+# 运行时产物（每次构建都会变，不入库）
+examples/*/.xas/build/*.log
+examples/*/.xas/studio.db
+.xas/trash/
+*.log

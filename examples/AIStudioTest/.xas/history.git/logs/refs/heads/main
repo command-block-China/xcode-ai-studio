@@ -1,0 +1,4 @@
+0000000000000000000000000000000000000000 e773bf9abfe3150333a092ad8d3f4d1a4371d84a Xcode AI Studio <ide@xas.local> 1798349421 +0800	commit (initial): create project AI Studio Test (universal-app)
+e773bf9abfe3150333a092ad8d3f4d1a4371d84a dcb2580159d606810260ca132e81053494176201 Xcode AI Studio <ide@xas.local> 1798349429 +0800	commit: batch write 5 files
+dcb2580159d606810260ca132e81053494176201 405855dac8d4f9a83787a38a4552658eab3d60af Xcode AI Studio <ide@xas.local> 1798349432 +0800	commit: configure_app
+405855dac8d4f9a83787a38a4552658eab3d60af f4d440fcc188203c97221a38ef925b57a7274b91 Xcode AI Studio <ide@xas.local> 1798349434 +0800	commit: add asset appicon-master.png
